@@ -1,0 +1,42 @@
+/* Plugin styles stay in the `plugin` layer; colours come from the forum's theme. */
+@layer plugin {
+	.guestbook-panel {
+		display: grid;
+		gap: 0.5rem;
+		margin-top: 0.75rem;
+		padding: 0.75rem;
+	}
+	.guestbook-line {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	.guestbook-faint {
+		color: var(--c-text-weak);
+	}
+	.guestbook-more {
+		color: var(--c-accent);
+	}
+	.guestbook-form {
+		display: grid;
+		gap: 0.75rem;
+		justify-items: start;
+		margin-bottom: 1.5rem;
+	}
+	.guestbook-entry {
+		display: flex;
+		gap: 0.75rem;
+		align-items: start;
+		padding: 0.75rem 1rem;
+	}
+	.guestbook-entry + .guestbook-entry {
+		border-top: 1px solid var(--c-line-soft);
+	}
+	.guestbook-entry-text {
+		flex: 1;
+		min-width: 0;
+	}
+	.guestbook-body {
+		overflow-wrap: anywhere;
+	}
+}

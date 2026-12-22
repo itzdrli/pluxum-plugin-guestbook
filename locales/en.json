@@ -1,0 +1,13 @@
+{
+	"messages": {
+		"guestbook.title": "Guestbook",
+		"guestbook.about": "Passing by? Leave a line.",
+		"guestbook.empty": "Nobody has signed yet",
+		"guestbook.open": "Open the guestbook",
+		"guestbook.login": "Sign in to leave a line.",
+		"guestbook.field": "Your line",
+		"guestbook.sign": "Sign",
+		"guestbook.remove": "Remove entry",
+		"guestbook.gone": "Removed user"
+	}
+}

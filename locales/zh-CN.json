@@ -1,0 +1,13 @@
+{
+	"messages": {
+		"guestbook.title": "留言板",
+		"guestbook.about": "路过的话，留一句吧。",
+		"guestbook.empty": "还没有人留言",
+		"guestbook.open": "打开留言板",
+		"guestbook.login": "登录后就可以留言。",
+		"guestbook.field": "留言",
+		"guestbook.sign": "留言",
+		"guestbook.remove": "删除留言",
+		"guestbook.gone": "已注销用户"
+	}
+}
