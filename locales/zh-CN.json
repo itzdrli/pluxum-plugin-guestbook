@@ -8,6 +8,10 @@
 		"guestbook.field": "留言",
 		"guestbook.sign": "留言",
 		"guestbook.remove": "删除留言",
+		"guestbook.remove_confirm": "确定删除这条留言吗？",
+		"guestbook.blank": "请输入留言内容。",
+		"guestbook.loading": "正在加载…",
+		"guestbook.load_failed": "暂时无法加载留言。",
 		"guestbook.gone": "已注销用户"
 	}
 }

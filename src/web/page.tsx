@@ -7,6 +7,7 @@ import {
 } from '@pluxum/sdk/web'
 import {
 	Button,
+	ConfirmDialog,
 	EmptyState,
 	FormError,
 	IconButton,
@@ -18,7 +19,7 @@ import {
 	Timestamp,
 } from '@pluxum/ui'
 import { NotebookPen, Trash2 } from 'lucide-react'
-import type { FormEvent } from 'react'
+import { type FormEvent, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 
 import type { Entry, EntryList } from '../contract.ts'
@@ -64,10 +65,17 @@ function Guestbook({ data }: WebPluginPageProps<PageData>) {
 function SignForm() {
 	const { _ } = useLingui()
 	const action = useExtAction(EXT_ID)
+	const [blankError, setBlankError] = useState<string | undefined>()
 	const submit = (event: FormEvent<HTMLFormElement>) => {
 		event.preventDefault()
+		if (action.busy) return
 		const body = new FormData(event.currentTarget).get('body')
-		if (typeof body === 'string' && body.trim() !== '') action.submit('sign', { body })
+		if (typeof body !== 'string' || body.trim() === '') {
+			setBlankError(_('guestbook.blank'))
+			return
+		}
+		setBlankError(undefined)
+		action.submit('sign', { body })
 	}
 	return (
 		<form onSubmit={submit} className="guestbook-form">
@@ -79,8 +87,8 @@ function SignForm() {
 				maxLength={BODY_MAX}
 				required
 			/>
-			<FormError message={action.error} />
-			<Button type="submit" tone="primary" isDisabled={action.busy}>
+			<FormError message={blankError ?? action.error} />
+			<Button type="submit" tone="primary" isDisabled={action.busy} isPending={action.busy}>
 				{_('guestbook.sign')}
 			</Button>
 		</form>
@@ -90,28 +98,52 @@ function SignForm() {
 function EntryRow({ entry }: { entry: Entry }) {
 	const { _ } = useLingui()
 	const action = useExtAction(EXT_ID)
+	const [confirmOpen, setConfirmOpen] = useState(false)
+	const removing = useRef(false)
+	useEffect(() => {
+		if (!removing.current || action.busy) return
+		removing.current = false
+		if (!action.error) setConfirmOpen(false)
+	}, [action.busy, action.error])
 	return (
 		<li className="guestbook-entry">
 			<div className="guestbook-entry-text">
 				<p className="guestbook-faint">
 					{entry.author ? (
-						<Link to={`/u/${entry.author.id}`}>{entry.author.displayName}</Link>
+						<Link to={`/u/${entry.author.handle}`}>{entry.author.displayName}</Link>
 					) : (
 						_('guestbook.gone')
 					)}{' '}
 					<Timestamp iso={entry.createdAt} />
 				</p>
 				<p className="guestbook-body">{entry.body}</p>
-				<FormError message={action.error} />
 			</div>
 			{entry.removable && (
-				<IconButton
-					label={_('guestbook.remove')}
-					isDisabled={action.busy}
-					onPress={() => action.submit('remove', { id: entry.id })}
-				>
-					<Trash2 aria-hidden />
-				</IconButton>
+				<>
+					<IconButton
+						label={_('guestbook.remove')}
+						isDisabled={action.busy}
+						onPress={() => setConfirmOpen(true)}
+					>
+						<Trash2 aria-hidden />
+					</IconButton>
+					<ConfirmDialog
+						isOpen={confirmOpen}
+						onOpenChange={(open) => {
+							if (!action.busy) setConfirmOpen(open)
+						}}
+						title={_('guestbook.remove_confirm')}
+						confirmLabel={_('guestbook.remove')}
+						confirmTone="danger"
+						isPending={action.busy}
+						error={action.error}
+						onConfirm={() => {
+							if (action.busy) return
+							removing.current = true
+							action.submit('remove', { id: entry.id })
+						}}
+					/>
+				</>
 			)}
 		</li>
 	)

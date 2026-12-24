@@ -22,6 +22,8 @@ export function LatestEntries() {
 				{_('guestbook.title')}
 			</h2>
 			<Panel className="guestbook-panel">
+				{latest.isPending && <p className="guestbook-faint">{_('guestbook.loading')}</p>}
+				{latest.isError && <p className="guestbook-faint">{_('guestbook.load_failed')}</p>}
 				{latest.isSuccess && items.length === 0 && (
 					<p className="guestbook-faint">{_('guestbook.empty')}</p>
 				)}

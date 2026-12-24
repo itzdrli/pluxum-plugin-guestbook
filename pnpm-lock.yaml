@@ -15,17 +15,17 @@ importers:
         specifier: ^6.12.0
         version: 6.13.0(react@19.3.1)
       '@pluxum/domain':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.3.0
+        version: 0.3.0
       '@pluxum/runtime':
-        specifier: ^0.1.0
-        version: 0.1.0(@lingui/core@6.13.0)(@opentelemetry/api@1.10.0)(@tiptap/core@3.32.2(@tiptap/pm@3.32.2))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(vite@8.4.4(@types/node@24.19.5)(jiti@2.7.0))
+        specifier: ^0.3.0
+        version: 0.3.0(@lingui/core@6.13.0)(@opentelemetry/api@1.10.0)(@tiptap/core@3.32.2(@tiptap/pm@3.32.2))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(vite@8.4.4(@types/node@24.19.5)(jiti@2.7.0))
       '@pluxum/sdk':
-        specifier: ^0.1.0
-        version: 0.1.0(@electric-sql/pglite@0.6.3)(@lingui/core@6.13.0)(@opentelemetry/api@1.10.0)(@tiptap/core@3.32.2(@tiptap/pm@3.32.2))(pg@8.23.1)(react@19.3.1)
+        specifier: ^0.3.0
+        version: 0.3.0(@electric-sql/pglite@0.6.3)(@lingui/core@6.13.0)(@opentelemetry/api@1.10.0)(@tiptap/core@3.32.2(@tiptap/pm@3.32.2))(pg@8.23.1)(react@19.3.1)
       '@pluxum/ui':
-        specifier: ^0.1.0
-        version: 0.1.0(@internationalized/date@3.12.4)(@react-aria/ssr@3.10.1(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@react-aria/utils@3.34.1(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@react-spectrum/provider@3.11.1(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.4)(react-aria@3.54.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(tailwindcss@4.3.5)
+        specifier: ^0.3.0
+        version: 0.3.0(@internationalized/date@3.12.4)(@react-aria/ssr@3.10.1(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@react-aria/utils@3.34.1(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@react-spectrum/provider@3.11.1(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.4)(react-aria@3.54.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(tailwindcss@4.3.5)
       '@tanstack/react-query':
         specifier: ^5.105.3
         version: 5.108.9(@types/react@19.3.4)(react@19.3.1)
@@ -346,19 +346,19 @@ packages:
   '@pinojs/redact@0.4.0':
     resolution: {integrity: sha512-k2ENnmBugE/rzQfEcdWHcCY+/FM3VLzH9cYEsbdsoqrvzAKRhUZeRNhAZvB8OitQJ1TBed3yqWtdjzS6wJKBwg==}
 
-  '@pluxum/domain@0.1.0':
-    resolution: {integrity: sha512-0sM4HpPEZbGmaZ6r28S2c/D9QaJKmI8tzm00KhnK3AjvJcZprkk7qoIX4qthZ0T2CiuwQFj5tcIvKpgNIhpp4w==}
+  '@pluxum/domain@0.3.0':
+    resolution: {integrity: sha512-85NsFADD3XtKi2ejJD9YlgpCRHcRhJHiOPrhq8Pu8LC7pzEnYT9aIaXIQv7I7vUsLDDTDwIOthq1SJYcAPwDIA==}
 
-  '@pluxum/runtime@0.1.0':
-    resolution: {integrity: sha512-5dCbGUGtsy+UY1tLN0w0EybqGNzF5PpswWBjodXnDxx6bIdefmbIcsEmUXKFA9thp7U4FT1/GSQToKJAFVSaEQ==}
+  '@pluxum/runtime@0.3.0':
+    resolution: {integrity: sha512-Zkpj2ZIyIwiRtR/11LcGW1q0R3SQFLwh1EYPkFz5VHHsE3tG/BxAwmHUryhFQ9LZcG1gU2UXmd2mb0KTXuLNvw==}
     peerDependencies:
       vite: ^8.3.5
     peerDependenciesMeta:
       vite:
         optional: true
 
-  '@pluxum/sdk@0.1.0':
-    resolution: {integrity: sha512-RTqT8Op2L/lVbgHOgImuffptvL0yv1U0mCp3OPlat+h9d0qG0pOX6nOYjIWzbl+6u4nkjSoacmaDZZreM9e3/Q==}
+  '@pluxum/sdk@0.3.0':
+    resolution: {integrity: sha512-occdsKDlZ0btWzzfEMAp9pzbasQBMhzEG+4P7gPEnUywu4UCFo15gOv67/q+usvbHadlH1TadmWkj1sRAmt8uQ==}
     peerDependencies:
       '@lingui/core': ^6.12.0
       '@tiptap/core': 3.32.2
@@ -371,8 +371,8 @@ packages:
       react:
         optional: true
 
-  '@pluxum/ui@0.1.0':
-    resolution: {integrity: sha512-PSfqyxRCsPHMicLqUUI4Wi9TeVWLXrVo+H8R3fur9k2tH+t7qxXl8cOWaUE4XH3JNAkl3cdn2py3bkOj0u/ddA==}
+  '@pluxum/ui@0.3.0':
+    resolution: {integrity: sha512-XcxDvtPmvxiKy8gcOmJb0y603FiZ1KcZZJIKCWHBNMEIFMEXQ5aGxkuP1mSu2FglB1Sp5iA+7hV41atKNb+Zpg==}
 
   '@quansync/fs@1.1.0':
     resolution: {integrity: sha512-qAPG/t3HqML1TlN7sY/pTbEjzFVAKsMjNNMGheyDosro+kT4iw2KCUoHcVdmliwWjorm4elZbgNQyU2eD97eDg==}
@@ -2259,13 +2259,13 @@ snapshots:
 
   '@pinojs/redact@0.4.0': {}
 
-  '@pluxum/domain@0.1.0': {}
+  '@pluxum/domain@0.3.0': {}
 
-  '@pluxum/runtime@0.1.0(@lingui/core@6.13.0)(@opentelemetry/api@1.10.0)(@tiptap/core@3.32.2(@tiptap/pm@3.32.2))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(vite@8.4.4(@types/node@24.19.5)(jiti@2.7.0))':
+  '@pluxum/runtime@0.3.0(@lingui/core@6.13.0)(@opentelemetry/api@1.10.0)(@tiptap/core@3.32.2(@tiptap/pm@3.32.2))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(vite@8.4.4(@types/node@24.19.5)(jiti@2.7.0))':
     dependencies:
       '@electric-sql/pglite': 0.6.3
       '@hono/node-server': 1.19.20(hono@4.13.27)
-      '@pluxum/sdk': 0.1.0(@electric-sql/pglite@0.6.3)(@lingui/core@6.13.0)(@opentelemetry/api@1.10.0)(@tiptap/core@3.32.2(@tiptap/pm@3.32.2))(pg@8.23.1)(react@19.3.1)
+      '@pluxum/sdk': 0.3.0(@electric-sql/pglite@0.6.3)(@lingui/core@6.13.0)(@opentelemetry/api@1.10.0)(@tiptap/core@3.32.2(@tiptap/pm@3.32.2))(pg@8.23.1)(react@19.3.1)
       better-result: 3.0.1
       croner: 11.2.0
       drizzle-orm: 0.45.4(@electric-sql/pglite@0.6.3)(@opentelemetry/api@1.10.0)(pg@8.23.1)
@@ -2327,9 +2327,9 @@ snapshots:
       - sqlite3
       - supports-color
 
-  '@pluxum/sdk@0.1.0(@electric-sql/pglite@0.6.3)(@lingui/core@6.13.0)(@opentelemetry/api@1.10.0)(@tiptap/core@3.32.2(@tiptap/pm@3.32.2))(pg@8.23.1)(react@19.3.1)':
+  '@pluxum/sdk@0.3.0(@electric-sql/pglite@0.6.3)(@lingui/core@6.13.0)(@opentelemetry/api@1.10.0)(@tiptap/core@3.32.2(@tiptap/pm@3.32.2))(pg@8.23.1)(react@19.3.1)':
     dependencies:
-      '@pluxum/domain': 0.1.0
+      '@pluxum/domain': 0.3.0
       '@standard-schema/spec': 1.1.0
       better-result: 3.0.1
       drizzle-orm: 0.45.4(@electric-sql/pglite@0.6.3)(@opentelemetry/api@1.10.0)(pg@8.23.1)
@@ -2370,12 +2370,12 @@ snapshots:
       - sql.js
       - sqlite3
 
-  '@pluxum/ui@0.1.0(@internationalized/date@3.12.4)(@react-aria/ssr@3.10.1(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@react-aria/utils@3.34.1(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@react-spectrum/provider@3.11.1(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.4)(react-aria@3.54.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(tailwindcss@4.3.5)':
+  '@pluxum/ui@0.3.0(@internationalized/date@3.12.4)(@react-aria/ssr@3.10.1(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@react-aria/utils@3.34.1(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@react-spectrum/provider@3.11.1(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.4)(react-aria@3.54.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(tailwindcss@4.3.5)':
     dependencies:
       '@heroui/react': 3.2.7(@internationalized/date@3.12.4)(@react-aria/ssr@3.10.1(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@react-aria/utils@3.34.1(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@react-spectrum/provider@3.11.1(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.4)(react-aria-components@1.23.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-aria@3.54.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5)
       '@lingui/core': 6.13.0
       '@lingui/react': 6.13.0(react@19.3.1)
-      '@pluxum/domain': 0.1.0
+      '@pluxum/domain': 0.3.0
       '@tanstack/react-hotkeys': 0.22.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       lucide-react: 1.94.0(@types/react@19.3.4)(react@19.3.1)
       react: 19.3.1

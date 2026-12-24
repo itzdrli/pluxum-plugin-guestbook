@@ -28,8 +28,7 @@ pnpm build   # writes dist/ and fills in the `pluxum` block of package.json
 
 - Everything the plugin imports is bundled, except the modules the host shares (`@pluxum/sdk`, React,
   `@pluxum/ui`, Drizzle and a few more), so all dependencies are `devDependencies`.
-- `src/host.ts` declares the parts of the `forum` and `api` services the plugin uses, because the
-  published packages do not have types for them yet.
+- `import type {} from '@pluxum/sdk/forum'` gives the injected `forum` and `api` services their types.
 - Never change a migration that has been released; add a new file.
 
 ## Release

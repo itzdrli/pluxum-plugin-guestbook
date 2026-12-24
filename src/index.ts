@@ -1,15 +1,13 @@
 import { failure, isEntityId, type Principal } from '@pluxum/domain'
 import { definePlugin } from '@pluxum/sdk'
+import type {} from '@pluxum/sdk/forum'
 import { Result } from 'better-result'
 import { count, desc, eq } from 'drizzle-orm'
 import { z } from 'zod'
 
 import { Entry, EntryList } from './contract.ts'
 import { entries, tables } from './database.ts'
-import type { ApiService, ForumService } from './host.ts'
 import { BODY_MAX, EXT_ID, PAGE_SIZE } from './shared.ts'
-
-export type { ApiService, ForumService }
 
 /** One member may sign this often. */
 const SIGN_LIMIT = 5
@@ -31,7 +29,9 @@ export default class GuestbookPlugin extends definePlugin({
 		this.forum.registerUiSlots({ id: EXT_ID, slots: ['home.sidebar'] })
 		this.forum.registerUserRemoval({
 			id: `${EXT_ID}.removal`,
-			remove: ({ userId }) => this.ctx.db.delete(entries).where(eq(entries.authorId, userId)),
+			remove: async ({ userId }) => {
+				await this.ctx.db.delete(entries).where(eq(entries.authorId, userId))
+			},
 		})
 		this.api.registerExtAction({
 			extId: EXT_ID,

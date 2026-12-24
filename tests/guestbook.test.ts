@@ -4,11 +4,11 @@ import { resolve } from 'node:path'
 import type { Principal } from '@pluxum/domain'
 import { createTestRuntime, type TestRuntimeHarness } from '@pluxum/runtime/testing'
 import { definePlugin } from '@pluxum/sdk'
+import type { ApiService, ForumService } from '@pluxum/sdk/forum'
 import { Result } from 'better-result'
 import { afterEach, beforeEach, expect, test } from 'vitest'
 
 import type { EntryList } from '../src/contract.ts'
-import type { ApiService, ForumService } from '../src/host.ts'
 import GuestbookPlugin from '../src/index.ts'
 
 const member = (n: number): Principal => ({
@@ -23,15 +23,17 @@ const guest: Principal = { userId: null, roles: ['guest'] }
 
 type Action = Parameters<ApiService['registerExtAction']>[0]
 let actions: Map<string, Action>
-let removeUser: (userId: string) => Promise<unknown>
+let removeUser: (userId: string) => Promise<void>
 let harness: TestRuntimeHarness
 
 class FakeForum extends definePlugin({ id: 'fake-forum', provides: 'forum' }) {
 	override setup(): ForumService {
-		return {
+		const used: Partial<ForumService> = {
 			registerUiSlots: () => () => {},
 			registerUserRemoval: ({ remove }) => {
-				removeUser = (userId) => remove({ userId })
+				removeUser = async (userId) => {
+					await remove({ userId, ghostId: alice.userId ?? '' })
+				}
 				return () => {}
 			},
 			can: (principal, action) =>
@@ -40,18 +42,26 @@ class FakeForum extends definePlugin({ id: 'fake-forum', provides: 'forum' }) {
 					: principal.roles.includes('admin'),
 			getUser: async (id) => Result.ok({ id, handle: 'user', displayName: `User ${id.at(-1)}` }),
 		}
+		return used as ForumService
 	}
 }
 
 class FakeApi extends definePlugin({ id: 'fake-api', provides: 'api' }) {
 	override setup(): ApiService {
-		return {
+		const used: Partial<ApiService> = {
 			registerExtAction: (action) => {
 				actions.set(action.action, action as unknown as Action)
 				return () => {}
 			},
 		}
+		return used as ApiService
 	}
+}
+
+async function parsed(schema: Action['input'], value: unknown): Promise<unknown> {
+	const result = await schema['~standard'].validate(value)
+	if (result.issues) throw new Error(result.issues[0]?.message ?? 'invalid')
+	return result.value
 }
 
 /** Calls an action as the host does: input parsed first, output checked last. */
@@ -60,11 +70,11 @@ async function call<T>(principal: Principal, name: string, input: unknown = {}) 
 	if (action === undefined) throw new Error(`No action "${name}"`)
 	const result = await action.handle({
 		principal,
-		input: action.input.parse(input),
+		input: await parsed(action.input, input),
 		signal: new AbortController().signal,
 	})
 	return result.isOk()
-		? { value: action.output.parse(result.value) as T }
+		? { value: (await parsed(action.output, result.value)) as T }
 		: { code: result.error.code }
 }
 

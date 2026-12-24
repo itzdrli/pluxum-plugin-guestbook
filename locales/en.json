@@ -8,6 +8,10 @@
 		"guestbook.field": "Your line",
 		"guestbook.sign": "Sign",
 		"guestbook.remove": "Remove entry",
+		"guestbook.remove_confirm": "Remove this guestbook entry?",
+		"guestbook.blank": "Please write a line first.",
+		"guestbook.loading": "Loading…",
+		"guestbook.load_failed": "Could not load entries right now.",
 		"guestbook.gone": "Removed user"
 	}
 }
