@@ -1,6 +1,6 @@
 # Guestbook for Pluxum
 
-An example [Pluxum](https://github.com/itzdrli/Pluxum) plugin: members leave a line at `/guestbook`,
+An example [Pluxum](https://github.com/Pluxum/pluxum) plugin: members leave a line at `/guestbook`,
 and the home page shows the latest three. It is small, but uses each part a plugin can have:
 
 | Part            | Where                                                            |
